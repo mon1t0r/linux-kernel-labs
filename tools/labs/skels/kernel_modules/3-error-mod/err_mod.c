@@ -1,5 +1,7 @@
 #include <linux/init.h>
 #include <linux/kernel.h>
+
+/* Header added */
 #include <linux/module.h>
 
 MODULE_DESCRIPTION("Error module");

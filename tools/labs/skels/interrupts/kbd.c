@@ -200,10 +200,10 @@ static ssize_t kbd_read(struct file *file,  char __user *user_buffer,
 
 static const struct file_operations kbd_fops = {
 	.owner = THIS_MODULE,
-	.open = kbd_open,
-	.release = kbd_release,
-	.read = kbd_read,
-	.write = kbd_write
+	.open = &kbd_open,
+	.release = &kbd_release,
+	.read = &kbd_read,
+	.write = &kbd_write
 };
 
 static int kbd_init(void)

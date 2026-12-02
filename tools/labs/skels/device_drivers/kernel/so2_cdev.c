@@ -93,13 +93,13 @@ so2_cdev_read(struct file *file,
 
     data = (struct so2_device_data *) file->private_data;
 
-    if((data->buf_len - *offset) > size) {
-        to_read = size;
-    } else {
+    if(*offset + size > data->buf_len) {
         to_read = data->buf_len - *offset;
+    } else {
+        to_read = size;
     }
 
-    copy_res = copy_to_user(user_buffer, data->buf, to_read);
+    copy_res = copy_to_user(user_buffer, data->buf + *offset, to_read);
     if(copy_res != 0) {
         return -EFAULT;
     }
@@ -149,13 +149,13 @@ so2_cdev_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 	int remains;
 
 	switch (cmd) {
-    case MY_IOCTL_PRINT:
-        printk(LOG_LEVEL "%s\n", IOCTL_MESSAGE);
-        break;
+        case MY_IOCTL_PRINT:
+            printk(LOG_LEVEL "%s\n", IOCTL_MESSAGE);
+            break;
 
-	/* TODO 7: extra tasks, for home */
-	default:
-		ret = -EINVAL;
+        /* TODO 7: extra tasks, for home */
+        default:
+            ret = -EINVAL;
 	}
 
 	return ret;
@@ -163,12 +163,11 @@ so2_cdev_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 
 static const struct file_operations so2_fops = {
 	.owner = THIS_MODULE,
-    .open = so2_cdev_open,
-    .release = so2_cdev_release,
-    .read = so2_cdev_read,
-    .write = so2_cdev_write,
-    .write = so2_cdev_write,
-    .unlocked_ioctl = so2_cdev_ioctl
+    .open = &so2_cdev_open,
+    .release = &so2_cdev_release,
+    .read = &so2_cdev_read,
+    .write = &so2_cdev_write,
+    .unlocked_ioctl = &so2_cdev_ioctl
 };
 
 static int so2_cdev_init(void)
@@ -183,9 +182,9 @@ static int so2_cdev_init(void)
     pr_info("Register successfull\n");
 
     for (i = 0; i < NUM_MINORS; i++) {
-        atomic_set(&devs[i].is_busy, 0);
         strcpy(devs[i].buf, MESSAGE);
-        devs[i].buf_len = sizeof(MESSAGE) - 1;
+        devs[i].buf_len = sizeof(MESSAGE);
+        atomic_set(&devs[i].is_busy, 0);
 
         cdev_init(&devs[i].cdev, &so2_fops);
         cdev_add(&devs[i].cdev, MKDEV(MY_MAJOR, i), 1);
