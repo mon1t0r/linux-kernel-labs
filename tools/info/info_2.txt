@@ -1,0 +1,45 @@
+ctrl+\ g
+
+:copen
+
+search {
+
+
+
+Lab 2
+echo 4 > /proc/sys/kernel/printk
+
+objdump -dS --adjust-vma=<address> oops.ko
+
+OR
+
+addr2line -e oops.o <EIP − load_addr>.
+
+
+Lab 3
+insmod hello-5.ko str="bebop"
+
+
+
+Lab 5
+device_drivers/make_node.sh
+cat /dev/so2_cdev
+echo "arpeggio"> /dev/so2_cdev
+cat /dev/so2_cdev
+
+
+
+Lab 6
+QEMU_DISPLAY=gtk make boot
+
+
+
+Lab 7
+./test s 2
+./test a 2
+
+
+
+Lab 9
+./test-myfs.sh
+

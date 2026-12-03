@@ -1,0 +1,9 @@
+Lab 1 - Infrastructure - full
+Lab 2 - Introduction - without 3 and 4
+Lab 3 - Kernel modules - full, without extra
+Lab 4 - Kernel API - full
+Lab 5 - Character device drivers - full, without extra
+Lab 6 - I/O Access and Interrupts - full, without extra
+Lab 7 - Deferred work - without 6, 7 and extra
+Lab 9 - File system drivers - only myfs
+
